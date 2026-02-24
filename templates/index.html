@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block active_accueil %}active{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Afro Shop</h1>
+        <p>Les maillots de vos équipes préférées, livrés chez vous en Ontario !</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('produits') }}" class="btn btn-primary">Voir nos produits</a>
+            <a href="{{ url_for('comment_ca_marche') }}" class="btn btn-outline">Comment ça marche</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <h2 class="section-title">Nos <span>produits populaires</span></h2>
+
+    <div class="produits-grid">
+        {% for produit in produits[:4] %}
+        <div class="produit-card">
+            <a href="{{ url_for('produit_detail', produit_id=produit.id) }}" class="produit-image-link">
+                <img src="{{ url_for('static', filename='images/' + produit.image) }}" alt="{{ produit.nom }}"
+                    class="produit-image" loading="lazy">
+            </a>
+            <div class="produit-info">
+                <span class="produit-categorie">{{ produit.categorie }}</span>
+                <h3><a href="{{ url_for('produit_detail', produit_id=produit.id) }}" class="produit-nom-link">{{
+                        produit.nom }}</a></h3>
+                <p>{{ produit.description[:50] }}...</p>
+                <div class="produit-prix">{{ "%.2f"|format(produit.prix) }} $</div>
+                <a href="{{ url_for('produit_detail', produit_id=produit.id) }}" class="btn btn-primary">Voir
+                    détails</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="text-center" style="text-align: center; margin: 3rem 0;">
+    <a href="{{ url_for('produits') }}" class="btn btn-outline"
+        style="border-color: var(--primary); color: var(--primary);">
+        Voir tous les produits <i class="fas fa-arrow-right"></i>
+    </a>
+</div>
+
+<div class="features">
+    <div class="feature">
+        <i class="fas fa-truck"></i>
+        <h3>Livraison rapide</h3>
+        <p>Partout en Ontario en 1-2-3 jours</p>
+    </div>
+    <div class="feature">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Produits authentiques</h3>
+        <p>100% originaux garantis</p>
+    </div>
+    <div class="feature">
+        <i class="fas fa-headset"></i>
+        <h3>Support client</h3>
+        <p>Réponse sous 24h, 7j/7</p>
+    </div>
+    <div class="feature">
+        <i class="fas fa-credit-card"></i>
+        <h3>Paiement sécurisé</h3>
+        <p>À la livraison ou en ligne</p>
+    </div>
+</div>
+</div>
+{% endblock %}

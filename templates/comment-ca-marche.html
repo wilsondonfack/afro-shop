@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block active_comment %}active{% endblock %}
+{% block title %}Afro Shop - Comment ça marche{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">Comment <span>ça marche</span></h1>
+
+    <div class="features" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="feature">
+            <i class="fas fa-search"></i>
+            <h3>1. Choisissez</h3>
+            <p>Parcourez nos produits et sélectionnez vos maillots</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-comment"></i>
+            <h3>2. Contactez-nous</h3>
+            <p>Envoyez votre liste par WhatsApp ou téléphone</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-check-circle"></i>
+            <h3>3. Confirmation</h3>
+            <p>Nous confirmons disponibilité et prix</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-home"></i>
+            <h3>4. Livraison</h3>
+            <p>Recevez vos maillots à domicile en Ontario</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin: 4rem 0;">
+        <h2 style="margin-bottom: 2rem;">Prêt à commencer ?</h2>
+        <a href="{{ url_for('produits') }}" class="btn btn-primary">Voir les produits</a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline"
+            style="border-color: var(--primary); color: var(--primary); margin-left: 1rem;">Nous contacter</a>
+    </div>
+</div>
+{% endblock %}

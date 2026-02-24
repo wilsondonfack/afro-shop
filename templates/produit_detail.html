@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Afro Shop - {{ produit.nom }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="breadcrumb">
+        <a href="{{ url_for('produits') }}">← Retour aux produits</a>
+    </div>
+
+    <div class="produit-detail">
+        <div class="produit-detail-image">
+            <img src="{{ url_for('static', filename='images/' + produit.image) }}" alt="{{ produit.nom }}"
+                onerror="this.src='https://placehold.co/600x600/e63946/white?text=Afro+Shop'">
+        </div>
+
+        <div class="produit-detail-info">
+            <span class="produit-categorie">{{ produit.categorie }}</span>
+            <h1>{{ produit.nom }}</h1>
+            <p class="produit-description">{{ produit.description }}</p>
+
+            <div class="produit-prix-large">{{ "%.2f"|format(produit.prix) }} $</div>
+
+            {% if produit.stock %}
+            <div class="produit-stock disponibilite">
+                <i class="fas fa-check-circle" style="color: #2ecc71;"></i> En stock
+            </div>
+
+            <!-- Formulaire de commande -->
+            <form id="commandeForm" class="commande-form">
+                <input type="hidden" name="produit_id" value="{{ produit.id }}">
+                <input type="hidden" name="produit_nom" value="{{ produit.nom }}">
+                <input type="hidden" name="produit_prix" value="{{ produit.prix }}">
+
+                <!-- Sélection de la taille -->
+                <div class="form-group">
+                    <label for="taille">Choisissez votre taille :</label>
+                    <div class="tailles-options">
+                        {% for taille in produit.tailles %}
+                        <label class="taille-option">
+                            <input type="radio" name="taille" value="{{ taille }}" required>
+                            <span class="taille-btn">{{ taille }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Quantité -->
+                <div class="form-group">
+                    <label for="quantite">Quantité :</label>
+                    <div class="quantite-selector">
+                        <button type="button" class="quantite-btn" onclick="changeQuantity(-1)">-</button>
+                        <input type="number" id="quantite" name="quantite" value="1" min="1" max="10" readonly>
+                        <button type="button" class="quantite-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Bouton commander -->
+                <button type="button" class="btn btn-primary commander-btn" onclick="preparerCommandeWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+                </button>
+            </form>
+
+            {% else %}
+            <div class="produit-stock indisponible">
+                <i class="fas fa-times-circle" style="color: var(--primary);"></i> Rupture de stock
+            </div>
+            <button class="btn btn-primary" disabled style="opacity: 0.5;">Indisponible</button>
+            {% endif %}
+
+            <!-- Informations complémentaires -->
+            <div class="produit-infos-supp">
+                <h3>Informations produit</h3>
+                <ul>
+                    <li><i class="fas fa-truck"></i> Livraison en Ontario</li>
+                    <li><i class="fas fa-undo-alt"></i> Retour possible sous 14 jours</li>
+                    <li><i class="fas fa-shield-alt"></i> Produit authentique garanti</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fonction pour changer la quantité
+    function changeQuantity(delta) {
+        const input = document.getElementById('quantite');
+        let valeur = parseInt(input.value) + delta;
+        if (valeur < 1) valeur = 1;
+        if (valeur > 10) valeur = 10;
+        input.value = valeur;
+    }
+
+    // Fonction pour préparer le message WhatsApp
+    function preparerCommandeWhatsApp() {
+        // Récupérer la taille sélectionnée
+        const tailleSelected = document.querySelector('input[name="taille"]:checked');
+        if (!tailleSelected) {
+            alert('Veuillez sélectionner une taille');
+            return;
+        }
+
+        const taille = tailleSelected.value;
+        const quantite = document.getElementById('quantite').value;
+        const produitNom = document.querySelector('input[name="produit_nom"]').value;
+        const produitPrix = parseFloat(document.querySelector('input[name="produit_prix"]').value);
+        const total = (produitPrix * parseInt(quantite)).toFixed(2);
+
+        // Construire le message
+        const message = `*NOUVELLE COMMANDE Afro Shop*%0A%0A` +
+            `*Produit:* ${produitNom}%0A` +
+            `*Taille:* ${taille}%0A` +
+            `*Quantité:* ${quantite}%0A` +
+            `*Prix unitaire:* ${produitPrix.toFixed(2)} $%0A` +
+            `*Total:* ${total} $%0A%0A` +
+            `*Livraison:* Ontario%0A%0A` +
+            `_Merci de confirmer la disponibilité et de me contacter pour finaliser la livraison._`;
+
+        // Numéro WhatsApp (à remplacer par le vrai numéro)
+        const whatsappNumber = '+237695504395'; // Format international sans +
+
+        // Rediriger vers WhatsApp
+        window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+    }
+</script>
+{% endblock %}
